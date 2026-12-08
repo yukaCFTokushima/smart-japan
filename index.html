@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F7F6F2;color:#222831;font-family:"Zen Maru Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#315E9E}a:hover{color:#172B4D}
+button{font-family:inherit}
+:focus-visible{outline:2px solid #315E9E;outline-offset:2px}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#F7F6F2;font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#222831">
+
+<header style="position:sticky;top:0;z-index:20;background:rgba(247,246,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid #E1E4EA">
+  <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+      <span style="width:34px;height:34px;border-radius:999px;background:#C74640;display:block;flex:none"></span>
+      <span style="display:grid;gap:2px">
+        <span style="font-weight:900;font-size:19px;line-height:1.1;color:#172B4D;letter-spacing:.02em">スマートジャパン</span>
+        <span style="font-weight:700;font-size:10px;letter-spacing:.24em;color:#315E9E">SMART JAPAN</span>
+      </span>
+    </a>
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;gap:4px;align-items:center">
+        <sc-for list="{{ navs }}" as="n" hint-placeholder-count="6">
+          <a href="{{ n.href }}" style="text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:900;font-size:13px;letter-spacing:.04em;color:#172B4D" style-hover="background:#E8EDF3;color:#315E9E">{{ n.label }}</a>
+        </sc-for>
+        <a href="#join" style="text-decoration:none;margin-left:8px;padding:10px 20px;border-radius:999px;background:#C74640;color:#fff;font-weight:700;font-size:14px" style-hover="background:#A93832;color:#fff">参加する</a>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:8px;align-items:center">
+        <a href="#join" style="text-decoration:none;padding:10px 16px;border-radius:999px;background:#C74640;color:#fff;font-weight:700;font-size:14px">参加する</a>
+        <button onClick="{{ toggleMenu }}" aria-label="メニュー" style="cursor:pointer;width:44px;height:44px;border-radius:999px;border:1.5px solid #C9D3E2;background:#fff;color:#172B4D;font-weight:900;font-size:13px">{{ menuLabel }}</button>
+      </div>
+    </sc-if>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <nav style="display:grid;gap:2px;padding:8px 16px 20px;background:#F7F6F2;border-top:1px solid #E1E4EA">
+      <sc-for list="{{ navs }}" as="n" hint-placeholder-count="6">
+        <a href="{{ n.href }}" onClick="{{ closeMenu }}" style="text-decoration:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 12px;border-radius:12px;color:#172B4D" style-hover="background:#E8EDF3">
+          <span style="font-weight:900;font-size:16px">{{ n.ja }}</span>
+          <span style="font-weight:900;font-size:11px;letter-spacing:.14em;color:#315E9E">{{ n.label }}</span>
+        </a>
+      </sc-for>
+    </nav>
+  </sc-if>
+</header>
+
+<main id="top" style="max-width:1200px;margin:0 auto;padding:0 24px 120px">
+
+  <!-- 01 HERO -->
+  <section style="display:flex;flex-direction:column;gap:{{ heroGap }};padding:{{ heroPad }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center">
+      <div style="display:grid;gap:20px">
+        <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">スマートジャパン設立準備会</span>
+        <h1 style="font-weight:900;font-size:clamp(30px,5vw,60px);line-height:1.25;margin:0;letter-spacing:.01em;color:#172B4D;display:grid;gap:2px"><span style="white-space:nowrap">地域の未来に、</span><span style="white-space:nowrap">資本と技術と人を</span><span style="white-space:nowrap;color:#315E9E">まわす。</span></h1>
+        <p style="margin:0;font-size:16px;line-height:1.95;color:#4A5263;max-width:560px;text-wrap:pretty">地域で生まれた挑戦が、誰かひとりの頑張りで終わらないように。スマートジャパンは、地方同士が直接つながり、資金・技術・人が地域に届く仕組みをつくるため、財団の設立準備を進めています。シビックテックの経験は問いません。</p>
+      </div>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:4/3;border-radius:20px;background:repeating-linear-gradient(135deg,#E8EDF3 0 16px,#F1F3F6 16px 32px);display:flex;align-items:flex-end;padding:18px"><span style="font-size:12px;color:#315E9E;background:#fff;padding:5px 12px;border-radius:999px">写真 仮置き</span></div></sc-if>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:{{ pathGap }}">
+      <a href="#join" style="text-decoration:none;display:grid;gap:8px;padding:{{ pathPad }};border-radius:16px;background:#C74640;color:#fff" style-hover="background:#A93832;color:#fff">
+        <span style="font-weight:900;font-size:12px;letter-spacing:.14em;color:#FBE3E1">01｜JOIN</span>
+        <span style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-weight:900;font-size:20px">設立準備会に参加する</span><span style="font-weight:900;font-size:20px">→</span></span>
+        <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;line-height:1.7;color:#FFF1EF">一緒に組織をつくる仲間を募集します。はじめての方も歓迎します。</span></sc-if>
+      </a>
+      <a href="#partners" style="text-decoration:none;display:grid;gap:8px;padding:{{ pathPad }};border-radius:16px;background:#172B4D;color:#fff" style-hover="background:#315E9E;color:#fff">
+        <span style="font-weight:900;font-size:12px;letter-spacing:.14em;color:#B9C9E2">02｜PARTNERS</span>
+        <span style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-weight:900;font-size:20px">企業パートナーとして関わる</span><span style="font-weight:900;font-size:20px">→</span></span>
+        <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;line-height:1.7;color:#DCE3EE">資金、人材、技術、事業の知見で、地域の社会実装を一緒に進めます。</span></sc-if>
+      </a>
+      <a href="#fundraising" style="text-decoration:none;display:grid;gap:8px;padding:{{ pathPad }};border-radius:16px;background:#fff;border:1.5px solid #C9D3E2;color:#172B4D" style-hover="background:#E8EDF3;color:#172B4D">
+        <span style="font-weight:900;font-size:12px;letter-spacing:.14em;color:#315E9E">03｜FUNDRAISING</span>
+        <span style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-weight:900;font-size:20px">財団設立を資金で支える</span><span style="font-weight:900;font-size:20px;color:#315E9E">→</span></span>
+        <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;line-height:1.7;color:#4A5263">設立に向けた資金のご相談を受け付けています。</span></sc-if>
+      </a>
+    </div>
+    <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><div style="aspect-ratio:16/10;border-radius:20px;background:repeating-linear-gradient(135deg,#E8EDF3 0 16px,#F1F3F6 16px 32px);display:flex;align-items:flex-end;padding:18px"><span style="font-size:12px;color:#315E9E;background:#fff;padding:5px 12px;border-radius:999px">写真 仮置き</span></div></sc-if>
+  </section>
+
+  <!-- 02 PURPOSE -->
+  <section id="purpose" style="scroll-margin-top:90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px;align-items:center;margin-bottom:112px">
+    <div style="aspect-ratio:4/3;border-radius:20px;background:repeating-linear-gradient(135deg,#E8EDF3 0 16px,#F1F3F6 16px 32px);display:flex;align-items:flex-end;padding:18px"><span style="font-size:12px;color:#315E9E;background:#fff;padding:5px 12px;border-radius:999px">写真 仮置き</span></div>
+    <div style="display:grid;gap:14px">
+      <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">PURPOSE</span>
+      <h2 style="font-weight:900;font-size:clamp(28px,3.6vw,40px);line-height:1.35;margin:0;color:#172B4D;display:flex;flex-wrap:wrap;column-gap:.2em"><span style="white-space:nowrap">地域の挑戦を、</span><span style="white-space:nowrap">持続可能な仕組みへ。</span></h2>
+      <p style="margin:0;font-size:16px;line-height:1.95;color:#4A5263;text-wrap:pretty">全国には、いい活動なのに、お金と担い手が足りずに消えていくものがあります。徳島で起きていることは、たいていほかの地方でも起きています。だからこそ、中央を経由せず、地方同士が直接つながりたい。ある地域で生まれた解決策は、同じ悩みを抱えるほかの地域でも使えるはずです。</p>
+      <p style="margin:0;font-size:16px;line-height:1.95;color:#4A5263;text-wrap:pretty">スマートジャパンがつくりたいのは、地域で生まれた挑戦が誰かひとりの頑張りで終わらず、次へつながっていく仕組みです。組織の形は、そのための手段だと考えています。</p>
+    </div>
+  </section>
+
+  <!-- NETWORK -->
+  <section id="network" style="scroll-margin-top:90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px;align-items:center;margin-bottom:112px">
+    <div style="display:grid;gap:14px">
+      <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">NETWORK</span>
+      <h2 style="font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.4;margin:0;color:#172B4D;display:flex;flex-wrap:wrap;column-gap:.2em"><span style="white-space:nowrap">中心をつくらず、</span><span style="white-space:nowrap">地方と地方が直接つながる。</span></h2>
+      <p style="margin:0;font-size:16px;line-height:1.9;color:#4A5263;text-wrap:pretty">スマートジャパンは、どこかの都市を本部にして各地を束ねる組織ではありません。それぞれの地域が対等な拠点となり、困りごとや解決策、人やノウハウを、地域同士で直接やりとりできるネットワークを目指します。</p>
+      <p style="margin:0;font-size:16px;line-height:1.9;color:#4A5263;text-wrap:pretty">今つながっているのは石川と徳島です。ここから、あなたの地域へ広げていきます。</p>
+    </div>
+    <div style="padding:24px;border-radius:20px;background:#fff;border:1.5px solid #E1E4EA">
+      <svg viewBox="0 0 560 330" role="img" aria-label="地域同士が中心を持たずに直接つながるネットワーク図" style="display:block;width:100%;height:auto;font-family:'Zen Maru Gothic',sans-serif">
+        <g stroke="#9DB0CC" stroke-width="2" fill="none">
+          <line x1="130" y1="90" x2="420" y2="110"></line>
+          <line x1="130" y1="90" x2="90" y2="250"></line>
+          <line x1="130" y1="90" x2="280" y2="200"></line>
+          <line x1="420" y1="110" x2="280" y2="200"></line>
+          <line x1="420" y1="110" x2="480" y2="270"></line>
+          <line x1="90" y1="250" x2="280" y2="200"></line>
+          <line x1="280" y1="200" x2="480" y2="270"></line>
+          <line x1="90" y1="250" x2="300" y2="300" stroke-dasharray="5 6"></line>
+          <line x1="300" y1="300" x2="480" y2="270" stroke-dasharray="5 6"></line>
+        </g>
+        <g>
+          <circle cx="130" cy="90" r="44" fill="#172B4D"></circle>
+          <text x="130" y="97" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">石川</text>
+          <circle cx="420" cy="110" r="44" fill="#172B4D"></circle>
+          <text x="420" y="117" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">徳島</text>
+          <circle cx="280" cy="200" r="40" fill="#F7F6F2" stroke="#315E9E" stroke-width="2" stroke-dasharray="6 5"></circle>
+          <text x="280" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#315E9E">あなたの</text>
+          <text x="280" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#315E9E">地域</text>
+          <circle cx="90" cy="250" r="32" fill="#F7F6F2" stroke="#315E9E" stroke-width="2" stroke-dasharray="6 5"></circle>
+          <circle cx="480" cy="270" r="32" fill="#F7F6F2" stroke="#315E9E" stroke-width="2" stroke-dasharray="6 5"></circle>
+          <circle cx="300" cy="300" r="22" fill="#F7F6F2" stroke="#9DB0CC" stroke-width="2" stroke-dasharray="5 5"></circle>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 03 AS IS / TO BE -->
+  <section id="asis" style="scroll-margin-top:90px;display:grid;gap:28px;margin-bottom:112px">
+    <div style="display:grid;gap:10px;max-width:720px">
+      <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">AS IS／TO BE</span>
+      <h2 style="font-weight:900;font-size:clamp(28px,3.6vw,40px);line-height:1.35;margin:0;color:#172B4D;display:flex;flex-wrap:wrap;column-gap:.2em"><span style="white-space:nowrap">これまでの10年から、</span><span style="white-space:nowrap">次の10年へ。</span></h2>
+      <p style="margin:0;font-size:16px;line-height:1.9;color:#4A5263">金沢でシビックテックサミットが始まって10年。生成AIで作るハードルは下がりましたが、活動を続けるためのお金・人・組織の悩みは、10年前とあまり変わっていません。</p>
+    </div>
+    <div style="display:grid;gap:10px">
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:12px;padding:0 24px;font-size:13px;font-weight:900;letter-spacing:.08em">
+          <span style="color:#4A5263">AS IS｜これまでの課題</span><span></span><span style="color:#315E9E">TO BE｜これから目指す姿</span>
+        </div>
+      </sc-if>
+      <sc-for list="{{ asIs }}" as="r" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:{{ asIsCols }};gap:12px;align-items:center;padding:18px 24px;border-radius:16px;background:#E8EDF3">
+          <span style="font-size:15px;line-height:1.6;color:#4A5263">{{ r.from }}</span>
+          <span style="width:32px;height:32px;border-radius:999px;background:#315E9E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;transform:{{ arrowRot }}">→</span>
+          <span style="font-size:16px;line-height:1.6;font-weight:700;color:#172B4D">{{ r.to }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- 04 HOW WE WORK -->
+  <section id="how" style="scroll-margin-top:90px;display:grid;gap:32px;margin-bottom:112px">
+    <div style="display:grid;gap:12px;max-width:760px">
+      <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">HOW WE WORK</span>
+      <h2 style="font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.4;margin:0;color:#172B4D;display:flex;flex-wrap:wrap;column-gap:.2em"><span style="white-space:nowrap">資金提供・ハンズオン支援・</span><span style="white-space:nowrap">ナレッジ共有。</span></h2>
+      <p style="margin:0;font-size:16px;line-height:1.9;color:#4A5263">地域の取り組みが、試作で終わらず実装と運用へ進めるよう、3つの方法で支えます。</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px">
+      <article style="display:grid;gap:14px;align-content:start;padding:28px;border-radius:16px;background:#fff;border:1.5px solid #E1E4EA">
+        <span style="width:64px;height:64px;border-radius:999px;background:#E8EDF3;color:#315E9E;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px">01</span>
+        <h3 style="font-weight:900;font-size:22px;margin:0;color:#172B4D">資金提供</h3>
+        <p style="margin:0;font-size:15px;line-height:1.85;color:#4A5263">単年度の予算に頼らず、地域の活動が続けられるお金を届けます。活動の段階や規模に応じた支え方を考えます。</p>
+        <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span style="justify-self:start;font-size:11px;font-weight:700;color:#172B4D;background:#E8EDF3;padding:3px 10px;border-radius:999px">規模・方式は検討中</span></sc-if>
+      </article>
+      <article style="display:grid;gap:14px;align-content:start;padding:28px;border-radius:16px;background:#fff;border:1.5px solid #E1E4EA">
+        <span style="width:64px;height:64px;border-radius:999px;background:#E8EDF3;color:#315E9E;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px">02</span>
+        <h3 style="font-weight:900;font-size:22px;margin:0;color:#172B4D">ハンズオン支援</h3>
+        <p style="margin:0;font-size:15px;line-height:1.85;color:#4A5263">技術者、専門家、企業、行政、地域の人をつなぎ、課題解決の現場に伴走します。</p>
+      </article>
+      <article style="display:grid;gap:14px;align-content:start;padding:28px;border-radius:16px;background:#fff;border:1.5px solid #E1E4EA">
+        <span style="width:64px;height:64px;border-radius:999px;background:#E8EDF3;color:#315E9E;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px">03</span>
+        <h3 style="font-weight:900;font-size:22px;margin:0;color:#172B4D">ナレッジ共有</h3>
+        <p style="margin:0;font-size:15px;line-height:1.85;color:#4A5263">活動の価値を見えるようにし、各地の実践や知見を、ほかの地域が使える形で共有します。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 FRAMEWORK -->
+  <section id="framework" style="scroll-margin-top:90px;display:grid;gap:32px;padding:44px clamp(20px,4vw,48px);border-radius:24px;background:#E8EDF3;margin-bottom:112px">
+    <div style="display:grid;gap:12px;max-width:780px">
+      <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">FRAMEWORK</span>
+      <h2 style="font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.4;margin:0;color:#172B4D;display:flex;flex-wrap:wrap;column-gap:.2em"><span style="white-space:nowrap">シビックテックの</span><span style="white-space:nowrap">構成要件と評価モデル。</span></h2>
+      <p style="margin:0;font-size:16px;line-height:1.9;color:#4A5263;text-wrap:pretty">地域の実践者、行政、企業、資金提供者が同じ言葉で話せるように。「構成要件」「活動の価値評価」「助成審査」は目的の異なる3つの枠組みとして、分けて整理しています。</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
+      <div style="display:grid;gap:14px;align-content:start;padding:26px;border-radius:16px;background:#fff">
+          <span style="font-weight:900;font-size:12px;letter-spacing:.14em;color:#315E9E">A｜REQUIREMENTS</span>
+          <h3 style="font-weight:900;font-size:22px;margin:0;color:#172B4D">構成要件</h3>
+          <span style="font-size:14px;font-weight:700;color:#172B4D;padding:10px 14px;border-radius:12px;background:#F7F6F2">問い：シビックテックの取り組みといえるか</span>
+          <div style="display:grid;gap:8px;padding:18px;border-radius:12px;border:1.5px dashed #C9D3E2">
+            <span style="font-size:14px;line-height:1.75;color:#4A5263">原資料をもとに掲載します。</span>
+          </div>
+          <span style="justify-self:start;font-size:11px;font-weight:700;color:#172B4D;background:#E8EDF3;padding:3px 10px;border-radius:999px">原資料 確認中</span>
+        </div>
+      <div style="display:grid;gap:14px;align-content:start;padding:26px;border-radius:16px;background:#fff">
+          <span style="font-weight:900;font-size:12px;letter-spacing:.14em;color:#315E9E">B｜VALUE</span>
+          <h3 style="font-weight:900;font-size:22px;margin:0;color:#172B4D">活動の価値評価</h3>
+          <span style="font-size:14px;font-weight:700;color:#172B4D;padding:10px 14px;border-radius:12px;background:#F7F6F2">問い：活動がどのような価値を生んでいるか</span>
+          <div style="display:grid;gap:8px">
+            <sc-for list="{{ reqs }}" as="q" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid #E1E4EA">
+                <span style="font-weight:900;font-size:16px;color:#172B4D">{{ q.label }}</span>
+                <span style="font-size:14px;line-height:1.65;color:#4A5263">{{ q.text }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <span style="font-size:12px;line-height:1.7;color:#4A5263">出典：雄谷 峰志「シビックテックを評価する4つの軸」（シビックテックミーティング カナザワ2026）</span>
+        </div>
+      <div style="display:grid;gap:14px;align-content:start;padding:26px;border-radius:16px;background:#fff">
+          <span style="font-weight:900;font-size:12px;letter-spacing:.14em;color:#315E9E">C｜GRANT REVIEW</span>
+          <h3 style="font-weight:900;font-size:22px;margin:0;color:#172B4D">助成審査</h3>
+          <span style="font-size:14px;font-weight:700;color:#172B4D;padding:10px 14px;border-radius:12px;background:#F7F6F2">問い：何を、どのような基準で支援するか</span>
+          <div style="display:grid;gap:8px;padding:18px;border-radius:12px;border:1.5px dashed #C9D3E2">
+            <span style="font-size:14px;line-height:1.75;color:#4A5263">審査の基準と手続きは、設立準備会で検討しています。決まり次第掲載します。</span>
+          </div>
+          <span style="justify-self:start;font-size:11px;font-weight:700;color:#172B4D;background:#E8EDF3;padding:3px 10px;border-radius:999px">検討中</span>
+        </div>
+    </div>
+  </section>
+
+  <!-- 06 PARTNERS -->
+  <section id="partners" style="scroll-margin-top:90px;display:grid;gap:32px;margin-bottom:112px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px;align-items:end">
+      <div style="display:grid;gap:14px">
+        <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">PARTNERS</span>
+        <h2 style="font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.4;margin:0;color:#172B4D;display:flex;flex-wrap:wrap;column-gap:.2em"><span style="white-space:nowrap">企業とともに、</span><span style="white-space:nowrap">社会実装を進める。</span></h2>
+        <p style="margin:0;font-size:16px;line-height:1.9;color:#4A5263;text-wrap:pretty">地域の取り組みを社会に根づかせるには、企業の資金、人材、技術、事業の知見が欠かせません。これまでシビックテックに関わったことのない企業も歓迎します。地域と企業が対等に関わり、それぞれの強みを持ち寄れる関係をつくります。</p>
+      </div>
+      <div style="display:grid;gap:12px;padding:26px;border-radius:16px;background:#172B4D;color:#fff">
+        <span style="font-weight:900;font-size:18px">パートナー参画のご相談</span>
+        <span style="font-size:14px;line-height:1.8;color:#DCE3EE">関わり方は、お話を伺いながら一緒に決めます。まずは情報交換からでも構いません。</span>
+        <a href="{{ contactHref }}" style="justify-self:start;text-decoration:none;margin-top:4px;padding:14px 24px;border-radius:999px;background:#fff;color:#172B4D;font-weight:700;font-size:15px" style-hover="background:#E8EDF3;color:#172B4D">企業パートナーについて問い合わせる →</a>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">
+      <div style="display:grid;gap:6px;padding:22px 24px;border-radius:16px;background:#fff;border:1.5px solid #E1E4EA"><span style="font-weight:900;font-size:18px;color:#172B4D">資金で支える</span><span style="font-size:14px;line-height:1.75;color:#4A5263">地域の実装と運用を、継続的な資金で後押しする。</span></div>
+      <div style="display:grid;gap:6px;padding:22px 24px;border-radius:16px;background:#fff;border:1.5px solid #E1E4EA"><span style="font-weight:900;font-size:18px;color:#172B4D">人と技術で関わる</span><span style="font-size:14px;line-height:1.75;color:#4A5263">社員のプロボノ参加や、技術・製品の提供を通じて、現場に関わる。</span></div>
+      <div style="display:grid;gap:6px;padding:22px 24px;border-radius:16px;background:#fff;border:1.5px solid #E1E4EA"><span style="font-weight:900;font-size:18px;color:#172B4D">現場をともにつくる</span><span style="font-size:14px;line-height:1.75;color:#4A5263">地域の課題に向き合い、事業として続く形を一緒に探る。</span></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <span style="font-size:13px;font-weight:900;letter-spacing:.08em;color:#172B4D">相談の流れ</span>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px">
+        <div style="display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:14px;background:#E8EDF3"><span style="width:32px;height:32px;flex:none;border-radius:999px;background:#315E9E;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">1</span><span style="font-size:15px;font-weight:700;color:#172B4D">お問い合わせ</span></div>
+        <div style="display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:14px;background:#E8EDF3"><span style="width:32px;height:32px;flex:none;border-radius:999px;background:#315E9E;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">2</span><span style="font-size:15px;font-weight:700;color:#172B4D">発起人との対話</span></div>
+        <div style="display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:14px;background:#E8EDF3"><span style="width:32px;height:32px;flex:none;border-radius:999px;background:#315E9E;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center">3</span><span style="font-size:15px;font-weight:700;color:#172B4D">関わり方を一緒に決める</span></div>
+      </div>
+      <span style="font-size:13px;line-height:1.8;color:#4A5263">パートナー企業は現在調整中です。確定したものから、ご担当者の了承を得て掲載します。</span>
+    </div>
+  </section>
+
+  <!-- FUNDRAISING -->
+  <section id="fundraising" style="scroll-margin-top:90px;display:grid;gap:32px;padding:44px clamp(20px,4vw,48px);border-radius:24px;background:#fff;border:1.5px solid #E1E4EA;margin-bottom:112px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px;align-items:start">
+      <div style="display:grid;gap:14px">
+        <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">FUNDRAISING</span>
+        <h2 style="font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.4;margin:0;color:#172B4D;display:flex;flex-wrap:wrap;column-gap:.2em"><span style="white-space:nowrap">財団設立に向けて、</span><span style="white-space:nowrap">資金を募ります。</span></h2>
+        <p style="margin:0;font-size:16px;line-height:1.9;color:#4A5263;text-wrap:pretty">全国には、100万円あれば続けられる活動もあれば、もっと大きな資金や専門人材が必要な活動もあります。単年度の予算に頼らず、地域の挑戦が続けられる資金の流れをつくるため、財団の設立に向けた資金を募ります。</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+          <a href="{{ contactHref }}" style="text-decoration:none;padding:14px 24px;border-radius:999px;background:#172B4D;color:#fff;font-weight:700;font-size:15px" style-hover="background:#315E9E;color:#fff">資金面での支援を相談する →</a>
+          <a href="#journal" style="text-decoration:none;padding:14px 24px;border-radius:999px;border:1.5px solid #C9D3E2;background:#fff;color:#315E9E;font-weight:700;font-size:15px" style-hover="background:#E8EDF3;color:#315E9E">準備の進捗を見る</a>
+        </div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <span style="font-size:13px;font-weight:900;letter-spacing:.08em;color:#172B4D">資金の使いみち｜構想の3つの柱</span>
+        <div style="display:grid;gap:8px">
+          <div style="display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 18px;border-radius:14px;background:#E8EDF3"><span style="font-weight:900;font-size:16px;color:#172B4D">資金</span><span style="font-size:14px;line-height:1.7;color:#4A5263">地域の活動が続けられるお金を届ける</span></div>
+          <div style="display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 18px;border-radius:14px;background:#E8EDF3"><span style="font-weight:900;font-size:16px;color:#172B4D">伴走</span><span style="font-size:14px;line-height:1.7;color:#4A5263">技術者、専門家、企業、行政、地域の人をつなぐ</span></div>
+          <div style="display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 18px;border-radius:14px;background:#E8EDF3"><span style="font-weight:900;font-size:16px;color:#172B4D">可視化</span><span style="font-size:14px;line-height:1.7;color:#4A5263">活動の価値を見えるようにする</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;gap:12px;padding-top:24px;border-top:1.5px dashed #C9D3E2">
+      <span style="font-size:13px;font-weight:900;letter-spacing:.08em;color:#172B4D">検討中の事項</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="font-size:14px;font-weight:700;color:#172B4D;padding:8px 16px;border-radius:999px;background:#F7F6F2;border:1.5px dashed #C9D3E2">法人格・法人形態</span>
+        <span style="font-size:14px;font-weight:700;color:#172B4D;padding:8px 16px;border-radius:999px;background:#F7F6F2;border:1.5px dashed #C9D3E2">寄付の受付方法</span>
+        <span style="font-size:14px;font-weight:700;color:#172B4D;padding:8px 16px;border-radius:999px;background:#F7F6F2;border:1.5px dashed #C9D3E2">税制上の扱い</span>
+        <span style="font-size:14px;font-weight:700;color:#172B4D;padding:8px 16px;border-radius:999px;background:#F7F6F2;border:1.5px dashed #C9D3E2">原資の集め方と目標額</span>
+      </div>
+      <span style="font-size:13px;line-height:1.8;color:#4A5263">いずれも未確定です。現時点では寄付の受付は行っていません。決まり次第、このページとJOURNALでお知らせします。</span>
+    </div>
+  </section>
+
+  <!-- 07 HISTORY -->
+  <section id="history" style="scroll-margin-top:90px;display:grid;gap:8px;margin-bottom:112px">
+    <div style="display:grid;gap:12px;max-width:760px;margin-bottom:24px">
+      <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">HISTORY</span>
+      <h2 style="font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.4;margin:0;color:#172B4D;display:flex;flex-wrap:wrap;column-gap:.2em"><span style="white-space:nowrap">大阪、金沢から始まった</span><span style="white-space:nowrap">設立への歩み。</span></h2>
+    </div>
+    <sc-for list="{{ history }}" as="h" hint-placeholder-count="4">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 48px;padding:40px 0;border-top:1.5px dashed #C9D3E2">
+        <div style="display:grid;gap:12px;align-content:start">
+          <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">
+            <span style="font-weight:900;font-size:15px;color:#315E9E">{{ h.no }}</span>
+            <span style="font-weight:900;font-size:clamp(56px,9vw,104px);line-height:.9;color:{{ h.color }};letter-spacing:-.01em">{{ h.place }}</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <span style="font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px;background:#E8EDF3;color:#172B4D">{{ h.when }}</span>
+            <sc-if value="{{ h.showFlag }}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;font-weight:700;color:#C74640;background:#F8E7E5;padding:3px 10px;border-radius:999px">要確認</span></sc-if>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;align-items:start">
+          <div style="display:grid;gap:10px;align-content:start">
+            <h3 style="font-weight:900;font-size:22px;line-height:1.45;margin:0;color:#172B4D">{{ h.title }}</h3>
+            <p style="margin:0;font-size:15px;line-height:1.85;color:#4A5263;text-wrap:pretty">{{ h.text }}</p>
+            <sc-if value="{{ h.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ h.link }}" target="_blank" rel="noopener" style="justify-self:start;text-decoration:none;padding:10px 18px;border-radius:999px;border:1.5px solid #C9D3E2;background:#fff;color:#315E9E;font-weight:700;font-size:14px" style-hover="background:#E8EDF3;color:#315E9E">参加レポートを読む（note）↗</a></sc-if>
+          </div>
+          <sc-if value="{{ h.hasPhoto }}" hint-placeholder-val="{{ true }}">
+            <div role="img" aria-label="{{ h.title }}" style="aspect-ratio:4/3;border-radius:20px;background-color:#E8EDF3;background-image:{{ h.bg }};background-size:cover;background-position:{{ h.bgpos }};display:flex;align-items:flex-end;padding:14px">
+              <sc-if value="{{ h.noBg }}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;color:#4A5263;background:#fff;padding:4px 10px;border-radius:999px">{{ h.photo }}</span></sc-if>
+            </div>
+            <sc-if value="{{ h.hasGallery }}" hint-placeholder-val="{{ false }}">
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px">
+                <sc-for list="{{ h.gallery }}" as="g" hint-placeholder-count="2">
+                  <div role="img" aria-label="{{ h.title }}" style="aspect-ratio:1;border-radius:{{ g.radius }};background:#E8EDF3 url('{{ g.src }}') {{ g.pos }}/cover no-repeat"></div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </sc-if>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <!-- VOICE -->
+  <section id="voice" style="scroll-margin-top:90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:center;margin-bottom:112px">
+    <div style="display:grid;gap:18px">
+      <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">VOICE</span>
+      <p style="margin:0;font-weight:900;font-size:clamp(24px,3.2vw,34px);line-height:1.5;color:#172B4D;text-wrap:pretty">「技術そのものよりも、それを使える関係性があるかどうか」</p>
+      <p style="margin:0;font-size:16px;line-height:1.95;color:#4A5263;text-wrap:pretty">至言ですね！ エンジニアからの発言であるというのが面白い。引き続き「考え続けましょう！」</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span style="font-size:14px;font-weight:700;color:#172B4D">Yasunori Kozuki さん｜参加者の感想より</span>
+        <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;font-weight:700;color:#C74640;background:#F8E7E5;padding:3px 10px;border-radius:999px">掲載許諾 要確認</span></sc-if>
+      </div>
+    </div>
+    <div role="img" aria-label="講演を聞く参加者" style="aspect-ratio:4/3;border-radius:20px;background:#E8EDF3 url('uploads/903236758_30006520845620209_4507857471329616209_n-3a91c561.jpeg') 40% 75%/cover no-repeat"></div>
+  </section>
+
+  <!-- 08 FOUNDERS -->
+  <section id="founders" style="scroll-margin-top:90px;display:grid;gap:28px;margin-bottom:112px">
+    <div style="display:grid;gap:12px;max-width:760px">
+      <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">FOUNDERS</span>
+      <h2 style="font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.4;margin:0;color:#172B4D">発起人3名の紹介。</h2>
+      <p style="margin:0;font-size:16px;line-height:1.9;color:#4A5263">それぞれの地域で実践を重ねてきた3名が、設立を呼びかけています。</p>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ founderCols }};gap:20px">
+      <sc-for list="{{ founders }}" as="m" hint-placeholder-count="3">
+        <article style="display:grid;gap:16px;padding:26px;border-radius:16px;border:1.5px solid #E1E4EA;background:#fff;align-content:start">
+          <div role="img" aria-label="{{ m.name }}" style="width:132px;height:132px;border-radius:999px;background-color:{{ m.bgc }};background-image:{{ m.bg }};background-size:{{ m.size }};background-position:{{ m.pos }};background-repeat:no-repeat"></div>
+          <div style="display:grid;gap:4px">
+            <span style="font-size:13px;font-weight:700;color:#315E9E">発起人｜{{ m.region }}</span>
+            <span style="font-weight:900;font-size:22px;color:#172B4D">{{ m.name }}</span>
+            <span style="font-size:13px;color:#4A5263">{{ m.aff }}</span>
+          </div>
+          <p style="margin:0;font-size:14px;line-height:1.8;color:#4A5263">{{ m.bio }}</p>
+          <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span style="justify-self:start;font-size:11px;font-weight:700;color:#C74640;background:#F8E7E5;padding:3px 10px;border-radius:999px">要確認</span></sc-if>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section id="journal" style="scroll-margin-top:90px;display:grid;gap:28px;margin-bottom:112px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;align-items:end">
+      <div style="display:grid;gap:12px">
+        <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">JOURNAL</span>
+        <h2 style="font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.4;margin:0;color:#172B4D;display:flex;flex-wrap:wrap;column-gap:.2em"><span style="white-space:nowrap">準備会の議論と、</span><span style="white-space:nowrap">各地の実践を記録する。</span></h2>
+        <p style="margin:0;font-size:16px;line-height:1.9;color:#4A5263;text-wrap:pretty">設立準備会での議論や進捗を、決まったことも、まだ決まっていないことも含めて公開していきます。今後は、全国の地域で生まれている活動を訪ねて紹介する記事も掲載する予定です。</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+          <button onClick="{{ c.on }}" style="cursor:pointer;min-height:40px;padding:8px 16px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.color }};font-weight:700;font-size:14px">{{ c.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:grid;gap:0">
+      <sc-for list="{{ posts }}" as="p" hint-placeholder-count="2">
+        <a href="{{ p.href }}" target="_blank" rel="noopener" style="text-decoration:none;display:grid;grid-template-columns:{{ postCols }};gap:8px 24px;align-items:baseline;padding:22px 4px;border-top:1.5px dashed #C9D3E2;color:#172B4D" style-hover="background:#EFF2F6;color:#172B4D">
+          <span style="font-size:14px;font-weight:700;color:#4A5263">{{ p.date }}</span>
+          <span style="justify-self:start;font-size:12px;font-weight:700;color:#315E9E;background:#E8EDF3;padding:3px 10px;border-radius:999px">{{ p.cat }}</span>
+          <span style="display:grid;gap:4px"><span style="font-weight:900;font-size:18px;line-height:1.55">{{ p.title }}</span><span style="font-size:13px;color:#4A5263">{{ p.src }}</span></span>
+          <span style="font-weight:900;color:#315E9E">↗</span>
+        </a>
+      </sc-for>
+      <sc-if value="{{ noPosts }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:28px 4px;border-top:1.5px dashed #C9D3E2;font-size:15px;line-height:1.8;color:#4A5263">{{ emptyText }}</div>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- 09 JOIN US -->
+  <section id="join" style="scroll-margin-top:90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:36px;padding:clamp(28px,5vw,56px);border-radius:24px;background:#172B4D;color:#fff">
+    <div style="display:grid;gap:16px;align-content:start">
+      <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#B9C9E2">JOIN US</span>
+      <h2 style="font-weight:900;font-size:clamp(28px,3.8vw,44px);line-height:1.35;margin:0;color:#fff;display:flex;flex-wrap:wrap;column-gap:.2em"><span style="white-space:nowrap">設立準備会の</span><span style="white-space:nowrap">第一次募集。</span></h2>
+      <p style="margin:0;font-weight:900;font-size:19px;line-height:1.6;color:#fff">シビックテックの経験は問いません。</p>
+      <p style="margin:0;font-size:16px;line-height:1.95;color:#DCE3EE;text-wrap:pretty">スマートジャパンを一緒につくる仲間を募集します。プログラミングができなくても、これまで地域活動に関わったことがなくても大丈夫です。自分の地域の困りごとを持ち寄る、議論に加わる、まずは話を聞いてみる。関わり方はさまざまです。</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <a href="{{ joinHref }}" style="text-decoration:none;padding:15px 28px;border-radius:999px;background:#C74640;color:#fff;font-weight:700;font-size:16px" style-hover="background:#A93832;color:#fff">第一次募集に申し込む →</a>
+      </div>
+      <div style="display:grid;gap:4px;padding:14px 18px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.35)">
+        <span style="font-size:13px;font-weight:900;color:#fff">募集期間・参加条件・申込方法</span>
+        <span style="font-size:13px;line-height:1.7;color:#DCE3EE">現在調整中です。決まり次第このページでお知らせします。</span>
+      </div>
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <span style="font-size:13px;font-weight:900;letter-spacing:.08em;color:#B9C9E2">こんな方を歓迎します</span>
+      <div style="display:grid;gap:8px">
+        <div style="padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;gap:2px"><span style="font-weight:900;font-size:16px">はじめての方</span><span style="font-size:14px;line-height:1.7;color:#DCE3EE">シビックテックという言葉を最近知った方、関心はあるけれど経験はない方</span></div>
+        <div style="padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;gap:2px"><span style="font-weight:900;font-size:16px">地域の実践者</span><span style="font-size:14px;line-height:1.7;color:#DCE3EE">各地でまちづくりや地域活動に取り組んでいる方</span></div>
+        <div style="padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;gap:2px"><span style="font-weight:900;font-size:16px">企業で働く方</span><span style="font-size:14px;line-height:1.7;color:#DCE3EE">本業の経験やスキルを、地域の現場で活かしたい方</span></div>
+        <div style="padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;gap:2px"><span style="font-weight:900;font-size:16px">行政・大学・支援団体</span><span style="font-size:14px;line-height:1.7;color:#DCE3EE">地域と技術のあいだをつなぐ立場の方</span></div>
+        <div style="padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;gap:2px"><span style="font-weight:900;font-size:16px">エンジニア・デザイナー</span><span style="font-size:14px;line-height:1.7;color:#DCE3EE">専門性を地域の現場で活かしたい方</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="scroll-margin-top:90px;display:grid;gap:10px;margin-top:56px;padding:28px clamp(20px,4vw,40px);border-radius:20px;background:#E8EDF3">
+    <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">CONTACT</span>
+    <span style="font-weight:900;font-size:20px;color:#172B4D">お問い合わせ窓口は準備中です。</span>
+    <span style="font-size:14px;line-height:1.8;color:#4A5263">設立準備会への参加、企業パートナー、資金面での支援に関するお問い合わせ先は、決まり次第ここに掲載します。</span>
+  </section>
+
+</main>
+
+<footer style="background:#E8EDF3;padding:48px 24px">
+  <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px;color:#4A5263">
+    <div style="display:grid;gap:8px">
+      <span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:999px;background:#C74640;display:block"></span><span style="font-weight:900;font-size:20px;color:#172B4D">スマートジャパン</span></span>
+      <span>スマートジャパン設立準備会｜SMART JAPAN</span>
+      <span style="display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:6px"><a href="#join" style="font-weight:700;color:#C74640">参加する</a><a href="#partners" style="font-weight:700;color:#172B4D">企業パートナー</a><a href="#fundraising" style="font-weight:700;color:#172B4D">資金調達</a></span>
+    </div>
+    <nav style="display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;max-width:620px">
+      <sc-for list="{{ navs }}" as="n" hint-placeholder-count="6">
+        <a href="{{ n.href }}" style="text-decoration:none;font-weight:700;color:#172B4D;padding:6px 0" style-hover="color:#315E9E">{{ n.ja }}</a>
+      </sc-for>
+    </nav>
+  </div>
+  <div style="max-width:1200px;margin:28px auto 0;font-size:12px;color:#4A5263">© 2026 SMART JAPAN</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showVerifyFlags&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;joinFormUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;contactUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { menu: false, narrow: false, cat: 'all' };
+  componentDidMount() {
+    this.onResize = () => this.setState({ narrow: window.innerWidth < 1120 });
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const flags = this.props.showVerifyFlags ?? true;
+    const joinUrl = (this.props.joinFormUrl || '').trim();
+    const contactUrl = (this.props.contactUrl || '').trim();
+    const allPosts = [
+      { date: '2026.11.15', cat: 'イベント', title: '「やりなおせ！シビックテック」金沢で考えた、"作れる"の先のこと', src: 'note｜一般社団法人スマートトクシマ', href: 'https://note.com/codefortokushima/n/nd45715fba258' },
+      { date: '2026.11.14', cat: 'イベント', title: 'シビックテックミーティング カナザワ2026｜パネル「シビックテックを次のステージへ。〜イノベーションを生み出す財団構想〜」', src: 'civictechsummit.jp', href: 'https://civictechsummit.jp/ctm2026_info01/' },
+    ];
+    const cats = [['all','すべて'],['準備会の記録','準備会の記録'],['イベント','イベント'],['地域の実践','地域の実践']];
+    const cat = this.state.cat;
+    const posts = cat === 'all' ? allPosts : allPosts.filter(p => p.cat === cat);
+    const narrow = this.state.narrow;
+    const small = narrow; 
+    return {
+      wide: !narrow, narrow,
+      menuOpen: narrow && this.state.menu,
+      menuLabel: this.state.menu ? '閉じる' : 'MENU',
+      toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
+      closeMenu: () => this.setState({ menu: false }),
+      flags,
+      joinHref: joinUrl || '#contact',
+      contactHref: contactUrl || '#contact',
+      heroGap: narrow ? '20px' : '36px',
+      heroPad: narrow ? '28px 0 88px' : '48px 0 104px',
+      pathGap: narrow ? '8px' : '14px',
+      pathPad: narrow ? '14px 18px' : '22px 24px',
+      founderCols: narrow ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
+      postCols: narrow ? 'auto 1fr' : '110px 130px minmax(0,1fr) 20px',
+      chips: cats.map(([k,l]) => ({ label: l, on: () => this.setState({ cat: k }), bg: cat === k ? '#172B4D' : '#fff', color: cat === k ? '#fff' : '#172B4D', border: cat === k ? '#172B4D' : '#C9D3E2' })),
+      posts, noPosts: posts.length === 0,
+      emptyText: cat === '地域の実践' ? '全国の地域で生まれている活動を訪ね、紹介する記事を準備しています。' : '準備会での議論の記録を、順次公開していきます。',
+      asIsCols: small ? 'minmax(0,1fr)' : 'minmax(0,1fr) 40px minmax(0,1fr)',
+      arrowRot: small ? 'rotate(90deg)' : 'none',
+      navs: [
+        { label: 'PURPOSE', ja: '目的', href: '#purpose' },
+        { label: 'FRAMEWORK', ja: '評価モデル', href: '#framework' },
+        { label: 'PARTNERS', ja: '企業パートナー', href: '#partners' },
+        { label: 'FUNDRAISING', ja: '資金調達', href: '#fundraising' },
+        { label: 'FOUNDERS', ja: '発起人', href: '#founders' },
+        { label: 'JOURNAL', ja: 'ジャーナル', href: '#journal' },
+      ],
+      asIs: [
+        { from: '活動が、個人の善意と自己犠牲で回っている', to: '資金と役割が循環し、続けられる仕組みへ' },
+        { from: '行政の予算は単年度。費用は団体が立て替える', to: '単年度予算に頼らず、続けられる資金が届く状態へ' },
+        { from: '中心人物が抜けると、サービスが止まる', to: '誰かがいなくても回る形を、最初からつくる' },
+        { from: '作ることがゴールになり、使われずに終わる', to: '誰が使い、どう育て、どう続けるかまで支える' },
+        { from: '地方の取り組みが、発信力と資金力の差で外に届かない', to: '地方同士が直接つながり、解決策を使い合う' },
+        { from: '価値が、参加人数やアプリの数でしか語られない', to: '共創性・開放性・再利用性・社会的価値で評価する' },
+      ],
+      reqs: [
+        { no: '01', label: '共創性', text: 'いろいろな人や組織が関わっているか' },
+        { no: '02', label: '開放性', text: 'プロセスや成果が公開されているか', hasGallery: false, gallery: [] },
+        { no: '03', label: '再利用性', text: 'ほかの地域でも使えるか', hasGallery: false, gallery: [] },
+        { no: '04', label: '社会的価値', text: '実際にどのような変化を生んだか', hasGallery: false, gallery: [] },
+      ],
+      stages: ['発見', '試作', '実証', '実装', '定着', '展開'].map((label, i) => ({
+        no: String(i + 1).padStart(2, '0'), label, dot: i < 3 ? '#7C97BE' : '#315E9E',
+      })),
+      history: [
+        { no: '01', place: '大阪', color: '#7C97BE', when: '開催日 仮置き', showFlag: flags, title: '構想の発表', text: 'スマートジャパンの構想を、初めて発表しました。', hasPhoto: false, photo: '', bg: 'none', bgpos: 'center', noBg: true, hasGallery: false, gallery: [], link: '', hasLink: false },
+        { no: '02', place: '金沢', color: '#172B4D', when: '2026年11月14日｜金沢未来のまち創造館', showFlag: false, title: 'シビックテックミーティング カナザワ2026', text: 'テーマは「やりなおせ！シビックテック」。発起人3名がパネルディスカッション「シビックテックを次のステージへ。〜イノベーションを生み出す財団構想〜」に登壇し、資金・伴走・価値の可視化という構想の柱を語りました。', link: 'https://note.com/codefortokushima/n/nd45715fba258', hasLink: true, hasPhoto: true, photo: '', bg: "url('uploads/kanazawa-2026-group.jpg')", bgpos: '50% 70%', noBg: false, hasGallery: false, gallery: [] },
+        { no: '03', place: '準備会', color: '#315E9E', when: '時期 調整中', showFlag: false, title: '設立準備会の立ち上げと第一次募集', text: '設立準備会を立ち上げ、一緒に組織をつくる仲間を募集します。募集期間と参加条件は決まり次第お知らせします。', hasPhoto: false, link: '', hasLink: false, hasGallery: false, gallery: [] },
+        { no: '04', place: '設立へ', color: '#7C97BE', when: '時期 未定', showFlag: false, title: '財団設立に向けて', text: '準備会での議論をもとに、組織のあり方と活動内容を固めていきます。法人形態と設立時期は決まり次第お知らせします。', hasPhoto: false, link: '', hasLink: false, hasGallery: false, gallery: [] },
+      ],
+      founders: [
+        { region: '石川', name: '福島 健一郎', aff: '一般社団法人コード・フォー・カナザワ 代表理事', bio: '2013年に9人でCode for Kanazawaを立ち上げ、ごみの収集日が分かるアプリ「5374」など、地域の状況に合わせたプロジェクトを13年にわたり続けてきました。', bg: "url('uploads/597709423_25401575926161659_4044403005854527676_n.jpg')", pos: '-85px -93px', size: '507px auto', bgc: '#E8EDF3' },
+        { region: '石川', name: '雄谷 峰志', aff: '一般社団法人コード・フォー・カナザワ 理事', bio: 'シビックテックを評価する4つの軸（共創性・開放性・再利用性・社会的価値）を提案。PTAの保護者とともに、通学路の危険箇所マップづくりに取り組みました。', bg: "url('uploads/278561131_4849550191840673_3374241826472326695_n.jpg')", pos: '-22px 0px', size: '165px auto', bgc: '#E8EDF3' },
+        { region: '徳島', name: '清瀬 由香', aff: '一般社団法人スマートトクシマ', bio: '徳島の日曜市で、毎週人の話を聞き続けている「雑談の人」。エンジニアではない立場から、暮らしの困りごとを起点にしたシビックテックに取り組んでいます。', bg: "url('uploads/632618026_26703582415914085_3019250513065611423_n.jpg')", pos: '-79px -2px', size: '297px auto', bgc: '#ECEEEF' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
