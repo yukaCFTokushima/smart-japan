@@ -336,17 +336,43 @@ button{font-family:inherit}
   </section>
 
   <!-- VOICE -->
-  <section id="voice" style="scroll-margin-top:90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:center;margin-bottom:112px">
-    <div style="display:grid;gap:18px">
+  <section id="voice" style="scroll-margin-top:90px;display:grid;gap:24px;margin-bottom:112px">
+    <!-- メモ：声が届いてる感が欲しいから、説明は書かず場所と登壇だけを残す -->
+    <!-- メモ：ここに企業さんからの声も入れたい -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
       <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">VOICE</span>
-      <p style="margin:0;font-weight:900;font-size:clamp(24px,3.2vw,34px);line-height:1.5;color:#172B4D;text-wrap:pretty">「技術そのものよりも、それを使える関係性があるかどうか」</p>
-      <p style="margin:0;font-size:16px;line-height:1.95;color:#4A5263;text-wrap:pretty">至言ですね！ エンジニアからの発言であるというのが面白い。引き続き「考え続けましょう！」</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <span style="font-size:14px;font-weight:700;color:#172B4D">Yasunori Kozuki さん｜参加者の感想より</span>
-        <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;font-weight:700;color:#C74640;background:#F8E7E5;padding:3px 10px;border-radius:999px">掲載許諾 要確認</span></sc-if>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:13px;font-weight:700;color:#4A5263;min-width:44px;text-align:center">{{ voicePos }}</span>
+        <button onClick="{{ voicePrev }}" aria-label="前の声" style="cursor:pointer;width:44px;height:44px;border-radius:999px;border:1.5px solid #C9D3E2;background:#fff;color:#172B4D;font-weight:900;font-size:16px" style-hover="background:#E8EDF3">←</button>
+        <button onClick="{{ voiceNext }}" aria-label="次の声" style="cursor:pointer;width:44px;height:44px;border-radius:999px;border:1.5px solid #C9D3E2;background:#fff;color:#172B4D;font-weight:900;font-size:16px" style-hover="background:#E8EDF3">→</button>
       </div>
     </div>
-    <div role="img" aria-label="講演を聞く参加者" style="aspect-ratio:4/3;border-radius:20px;background:#E8EDF3 url('uploads/903236758_30006520845620209_4507857471329616209_n-3a91c561.jpeg') 40% 75%/cover no-repeat"></div>
+    <div ref="{{ voiceRef }}" onScroll="{{ voiceScroll }}" style="display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px">
+      <sc-for list="{{ voices }}" as="v" hint-placeholder-count="4">
+        <div style="flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:center">
+          <div style="display:grid;gap:18px">
+            <sc-if value="{{ v.sample }}" hint-placeholder-val="{{ false }}"><span style="justify-self:start;font-size:11px;font-weight:700;color:#172B4D;background:#E8EDF3;padding:3px 10px;border-radius:999px">サンプル｜{{ v.kind }}</span></sc-if>
+            <p style="margin:0;font-weight:900;font-size:clamp(24px,3.2vw,34px);line-height:1.5;color:#172B4D;text-wrap:pretty">{{ v.quote }}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <span style="font-size:14px;font-weight:700;color:#172B4D">{{ v.who }}</span>
+              <sc-if value="{{ v.flag }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:700;color:#C74640;background:#F8E7E5;padding:3px 10px;border-radius:999px">掲載許諾 要確認</span></sc-if>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center">
+              <span style="font-size:13px;line-height:1.7;color:#4A5263">{{ v.memo }}</span>
+              <sc-if value="{{ v.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ v.link }}" target="_blank" rel="noopener" style="text-decoration:none;padding:8px 16px;border-radius:999px;border:1.5px solid #C9D3E2;background:#fff;color:#315E9E;font-weight:700;font-size:13px" style-hover="background:#E8EDF3;color:#315E9E">レポート（note）↗</a></sc-if>
+            </div>
+          </div>
+          <div role="img" aria-label="{{ v.alt }}" style="aspect-ratio:4/3;border-radius:20px;background-color:#E8EDF3;background-image:{{ v.bg }};background-size:cover;background-position:{{ v.pos }};display:flex;align-items:flex-end;padding:18px">
+            <sc-if value="{{ v.noPhoto }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#315E9E;background:#fff;padding:5px 12px;border-radius:999px">写真 仮置き</span></sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center">
+      <sc-for list="{{ voiceDots }}" as="d" hint-placeholder-count="4">
+        <button onClick="{{ d.go }}" aria-label="{{ d.label }}" style="cursor:pointer;width:{{ d.w }};height:8px;padding:0;border:none;border-radius:999px;background:{{ d.c }};transition:width .2s"></button>
+      </sc-for>
+    </div>
   </section>
 
   <!-- 08 FOUNDERS -->
@@ -456,7 +482,9 @@ button{font-family:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;showVerifyFlags&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;joinFormUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;contactUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { menu: false, narrow: false, cat: 'all' };
+  state = { menu: false, narrow: false, cat: 'all', vi: 0 };
+  voiceEl = React.createRef();
+  voiceGo(i) { const el = this.voiceEl.current; if (!el) return; const n = 4; const k = (i + n) % n; el.scrollTo({ left: k * (el.clientWidth + 24), behavior: 'smooth' }); this.setState({ vi: k }); }
   componentDidMount() {
     this.onResize = () => this.setState({ narrow: window.innerWidth < 1120 });
     this.onResize();
@@ -485,6 +513,18 @@ class Component extends DCLogic {
       flags,
       joinHref: joinUrl || '#contact',
       contactHref: contactUrl || '#contact',
+      voiceRef: this.voiceEl,
+      voicePos: (this.state.vi + 1) + ' / 4',
+      voicePrev: () => this.voiceGo(this.state.vi - 1),
+      voiceNext: () => this.voiceGo(this.state.vi + 1),
+      voiceScroll: (e) => { const el = e.currentTarget; const i = Math.round(el.scrollLeft / (el.clientWidth + 24)); if (i !== this.state.vi) this.setState({ vi: i }); },
+      voiceDots: [0,1,2,3].map(i => ({ go: () => this.voiceGo(i), label: (i + 1) + '件目の声', w: i === this.state.vi ? '28px' : '8px', c: i === this.state.vi ? '#315E9E' : '#C9D3E2' })),
+      voices: [
+        { sample: false, kind: '', quote: '「技術そのものよりも、それを使える関係性があるかどうか」', who: 'Yasunori Kozuki さん｜参加者の感想より', flag: flags, memo: '徳島｜被災者支援DXセミナー Vol.4｜福島健一郎さん 登壇', hasLink: true, link: 'https://note.com/codefortokushima/n/n103717a07204', alt: '講演を聞く参加者', bg: "url('uploads/903236758_30006520845620209_4507857471329616209_n-3a91c561.jpeg')", pos: '40% 75%', noPhoto: false },
+        { sample: true, kind: '企業', quote: '「地域の現場に入ることで、自社の技術の使われ方が見えてきました」', who: '企業担当者さん｜所属 仮置き', flag: false, memo: '場所・機会 仮置き', hasLink: false, link: '', alt: '写真 仮置き', bg: 'none', pos: 'center', noPhoto: true },
+        { sample: true, kind: '地域の実践者', quote: '「ほかの地域も同じことで悩んでいると知って、少し気が楽になりました」', who: '地域の実践者さん｜地域 仮置き', flag: false, memo: '場所・機会 仮置き', hasLink: false, link: '', alt: '写真 仮置き', bg: 'none', pos: 'center', noPhoto: true },
+        { sample: true, kind: 'はじめての参加者', quote: '「エンジニアではないけれど、自分の困りごとを話すところから関われました」', who: '参加者さん｜地域 仮置き', flag: false, memo: '場所・機会 仮置き', hasLink: false, link: '', alt: '写真 仮置き', bg: 'none', pos: 'center', noPhoto: true },
+      ],
       heroGap: narrow ? '20px' : '36px',
       heroPad: narrow ? '28px 0 88px' : '48px 0 104px',
       pathGap: narrow ? '8px' : '14px',
