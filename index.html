@@ -46,12 +46,12 @@ button{font-family:inherit}
 <div style="min-height:100vh;background:#F7F6F2;font-family:'Zen Maru Gothic',system-ui,sans-serif;color:#222831">
 
 <header style="position:sticky;top:0;z-index:20;background:rgba(247,246,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid #E1E4EA">
-  <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
-    <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none">
-      <span style="width:34px;height:34px;border-radius:999px;background:#C74640;display:block;flex:none"></span>
-      <span style="display:grid;gap:2px">
-        <span style="font-weight:900;font-size:19px;line-height:1.1;color:#172B4D;letter-spacing:.02em">スマートジャパン</span>
-        <span style="font-weight:700;font-size:10px;letter-spacing:.24em;color:#315E9E">SMART JAPAN</span>
+  <div style="max-width:1200px;margin:0 auto;padding:14px clamp(14px,4vw,24px);display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <a href="#top" style="display:flex;align-items:center;gap:clamp(8px,2.5vw,12px);text-decoration:none;min-width:0">
+      <span style="width:clamp(26px,7vw,34px);height:clamp(26px,7vw,34px);border-radius:999px;background:#C74640;display:block;flex:none"></span>
+      <span style="display:grid;gap:2px;min-width:0">
+        <span style="font-weight:900;font-size:clamp(15px,4.4vw,19px);line-height:1.1;color:#172B4D;letter-spacing:.02em;white-space:nowrap">スマートジャパン</span>
+        <span style="font-weight:700;font-size:10px;letter-spacing:.24em;color:#315E9E;white-space:nowrap">SMART JAPAN</span>
       </span>
     </a>
     <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
@@ -63,8 +63,8 @@ button{font-family:inherit}
       </nav>
     </sc-if>
     <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;gap:8px;align-items:center">
-        <a href="#join" style="text-decoration:none;padding:10px 16px;border-radius:999px;background:#C74640;color:#fff;font-weight:700;font-size:14px">参加する</a>
+      <div style="display:flex;gap:8px;align-items:center;flex:none">
+        <a href="#join" style="text-decoration:none;padding:10px 14px;border-radius:999px;background:#C74640;color:#fff;font-weight:700;font-size:14px;white-space:nowrap">参加する</a>
         <button onClick="{{ toggleMenu }}" aria-label="メニュー" style="cursor:pointer;width:44px;height:44px;border-radius:999px;border:1.5px solid #C9D3E2;background:#fff;color:#172B4D;font-weight:900;font-size:13px">{{ menuLabel }}</button>
       </div>
     </sc-if>
