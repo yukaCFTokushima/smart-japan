@@ -489,8 +489,9 @@ button{font-family:inherit}
   <!-- CONTACT -->
   <section id="contact" style="scroll-margin-top:90px;display:grid;gap:10px;margin-top:56px;padding:28px clamp(20px,4vw,40px);border-radius:20px;background:#E8EDF3">
     <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#315E9E">CONTACT</span>
-    <span style="font-weight:900;font-size:20px;color:#172B4D">お問い合わせ窓口は準備中です。</span>
-    <span style="font-size:14px;line-height:1.8;color:#4A5263">設立準備会への参加、企業パートナー、資金面での支援に関するお問い合わせ先は、決まり次第ここに掲載します。</span>
+    <span style="font-weight:900;font-size:20px;color:#172B4D">お申し込み・お問い合わせは、フォームから。</span>
+    <span style="font-size:14px;line-height:1.8;color:#4A5263">設立準備会への参加、企業パートナー、資金面での支援のご相談を、ひとつのフォームで受け付けています。「関わり方」を選んでお送りください。</span>
+    <a href="{{ contactHref }}" target="_blank" rel="noopener" style="justify-self:start;text-decoration:none;margin-top:6px;padding:14px 24px;border-radius:999px;background:#172B4D;color:#fff;font-weight:700;font-size:15px" style-hover="background:#315E9E;color:#fff">フォームを開く ↗</a>
   </section>
 
 </main>
@@ -525,8 +526,9 @@ class Component extends DCLogic {
   componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
   renderVals() {
     const flags = this.props.showVerifyFlags ?? true;
-    const joinUrl = (this.props.joinFormUrl || '').trim();
-    const contactUrl = (this.props.contactUrl || '').trim();
+    const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdfWlRDdNfOLXQWfsvQF5wQ65ZdOWGyYV9Nx5U0vhaN9yTtzA/viewform';
+    const joinUrl = (this.props.joinFormUrl || FORM_URL).trim();
+    const contactUrl = (this.props.contactUrl || FORM_URL).trim();
     const allPosts = [
       { date: '2026.11.15', cat: 'イベント', title: '「やりなおせ！シビックテック」金沢で考えた、"作れる"の先のこと', src: 'note｜一般社団法人スマートトクシマ', href: 'https://note.com/codefortokushima/n/nd45715fba258' },
       { date: '2026.11.14', cat: 'イベント', title: 'シビックテックミーティング カナザワ2026｜パネル「シビックテックを次のステージへ。〜イノベーションを生み出す財団構想〜」', src: 'civictechsummit.jp', href: 'https://civictechsummit.jp/ctm2026_info01/' },
